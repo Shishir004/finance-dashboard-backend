@@ -1,0 +1,18 @@
+const ROLES = Object.freeze({
+  VIEWER: 'viewer',
+  ANALYST: 'analyst',
+  ADMIN: 'admin',
+});
+
+// Defines which roles are allowed to perform each action
+const PERMISSIONS = Object.freeze({
+  READ_DASHBOARD: [ROLES.VIEWER, ROLES.ANALYST, ROLES.ADMIN],
+  READ_RECORDS: [ROLES.VIEWER, ROLES.ANALYST, ROLES.ADMIN],
+  CREATE_RECORDS: [ROLES.ANALYST, ROLES.ADMIN],
+  UPDATE_RECORDS: [ROLES.ANALYST, ROLES.ADMIN],
+  DELETE_RECORDS: [ROLES.ADMIN],
+  VIEW_ANALYTICS: [ROLES.ANALYST, ROLES.ADMIN],
+  MANAGE_USERS: [ROLES.ADMIN],
+});
+
+module.exports = { ROLES, PERMISSIONS };
